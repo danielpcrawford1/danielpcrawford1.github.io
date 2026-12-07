@@ -88,3 +88,15 @@ footer a{color:var(--mut)}
 .spark-cap{display:flex;justify-content:space-between;color:var(--mut);font-size:.72rem;margin-top:.35rem}
 .fine{color:var(--mut);font-size:.8rem;margin-top:1rem}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse,.dot.working{animation:none}}
+
+/* director layout */
+.org{position:relative;display:grid;grid-template-columns:minmax(230px,280px) 1fr;gap:56px;align-items:start}
+.org>*,.org .agent{min-width:0}.dirs{display:grid;gap:12px;align-content:start}
+.agent.dir{border-color:var(--dc);box-shadow:0 0 0 3px color-mix(in srgb,var(--dc) 20%,transparent)}
+.agent.linked{border-color:var(--c1);box-shadow:0 0 0 2px var(--c1)}.agent.linked.l2{box-shadow:0 0 0 2px var(--c1),0 0 0 5px var(--c2)}
+.from{display:flex;gap:6px;flex-wrap:wrap;margin-top:.5rem}.from span{font-size:.7rem;font-weight:600;padding:.1rem .55rem;border-radius:99px;color:#fff}
+#plinks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#plinks path.live{stroke-dasharray:6 8;animation:flow 1s linear infinite}@keyframes flow{to{stroke-dashoffset:-14}}
+@media(prefers-reduced-motion:reduce){#plinks path.live{animation:none}}
+@media(max-width:820px){.org{grid-template-columns:1fr;gap:12px}#plinks{display:none}}
+.org .agent{position:relative;z-index:1}#plinks{z-index:0}
